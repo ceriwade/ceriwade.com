@@ -47,13 +47,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 .portrait{display:block;width:100%;height:auto;aspect-ratio:704/700;object-fit:cover;border-radius:16px}
 
-/* Key figures */
-.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
-.figs .wrap>div,.awards li{background:linear-gradient(rgba(15,22,13,.84),rgba(13,19,12,.89)),#1d241a url(../images/green-texture.jpg) 0 0/1400px auto;border:1px solid rgba(163,174,136,.15);border-radius:16px;padding:28px 24px}
-.figs .wrap>div:nth-child(2),.awards li:nth-child(2){background-position:0 0,-260px -330px}
-.figs .wrap>div:nth-child(3),.awards li:nth-child(3){background-position:0 0,-560px -90px}
-.figs .wrap>div:nth-child(4),.awards li:nth-child(4){background-position:0 0,-760px -420px}
-.figs strong{display:block;font:700 clamp(40px,5vw,60px)/1 "DM Serif Display",Georgia,serif;letter-spacing:-.03em;margin-bottom:8px}
+/* Key figures, sitting on the hero */
+.hero .wrap.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;align-items:stretch;margin-top:clamp(28px,4vw,48px)}
+.hero .figs>div{background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px 22px}
+.awards li{background:linear-gradient(rgba(15,22,13,.84),rgba(13,19,12,.89)),#1d241a url(../images/green-texture.jpg) 0 0/1400px auto;border:1px solid rgba(163,174,136,.15);border-radius:16px;padding:28px 24px}
+.awards li:nth-child(2){background-position:0 0,-260px -330px}
+.awards li:nth-child(3){background-position:0 0,-560px -90px}
+.awards li:nth-child(4){background-position:0 0,-760px -420px}
+.figs strong{display:block;font:700 clamp(36px,4vw,52px)/1 "DM Serif Display",Georgia,serif;letter-spacing:-.03em;margin-bottom:8px}
 .figs span{display:block;font-size:16px;font-weight:400;line-height:1.4;max-width:22ch}
 
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 72px}
