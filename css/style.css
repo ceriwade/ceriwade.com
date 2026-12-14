@@ -45,7 +45,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hero h1{font-size:clamp(40px,5.4vw,72px);text-wrap:balance}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 
-.portrait{display:block;width:100%;height:auto;aspect-ratio:704/700;object-fit:cover;border-radius:16px}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:1000/994;object-fit:cover;border-radius:16px}
 
 /* Key figures, sitting on the hero */
 .hero .wrap.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;align-items:stretch;margin-top:clamp(48px,8vw,120px)}
