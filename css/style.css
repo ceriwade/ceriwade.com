@@ -16,6 +16,7 @@ a{color:inherit}
 
 /* Navigation, buttons and section backgrounds */
 nav{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav .home{text-decoration:none;color:inherit;padding:10px 0}
 nav b{font:700 19px "DM Serif Display",Georgia,serif}
 nav .links{display:flex;gap:4px 24px;flex-wrap:wrap}
 nav .links a{text-decoration:none;color:var(--mute);padding:10px 0}
