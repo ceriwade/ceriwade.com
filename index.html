@@ -71,6 +71,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .awards b{display:block;font:500 19px/1.25 "DM Serif Display",Georgia,serif;margin:6px 0}
 .awards span:last-child{color:var(--mute);font-size:15px}
 
+.shot{margin:0;position:relative;border-radius:16px;overflow:hidden;min-height:200px}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:15px;font-weight:500}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 20px}
@@ -159,7 +162,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
   <div class="wrap gallery">
     <div class="ph" role="img" aria-label="Photo placeholder"><div><b>Photo</b>Arcadia at Glastonbury</div></div>
     <div class="ph" role="img" aria-label="Photo placeholder"><div><b>Photo</b>Event control or on site</div></div>
-    <div class="ph" role="img" aria-label="Photo placeholder"><div><b>Photo</b>International show</div></div>
+    <figure class="shot"><img src="skysong-adelaide.jpg" width="1400" height="934" loading="lazy" alt="Sky Song at Adelaide Fringe: a sphere of glowing drones above a lit stage, with blue light beams and an audience on the grass"><figcaption>Sky Song, Adelaide Fringe</figcaption></figure>
   </div>
 </section>
 
