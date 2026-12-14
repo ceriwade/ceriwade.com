@@ -114,6 +114,9 @@ textarea{min-height:140px;resize:vertical}
 .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 #formMsg{color:var(--green)}
 h1,h2,h3,nav b,.figs strong,.awards b{font-weight:400;letter-spacing:-.01em}
+.fade{opacity:0;transform:translateY(16px)}
+.fade.in{opacity:1;transform:none;transition:opacity .9s ease-out,transform .9s ease-out}
+@media print{.fade{opacity:1;transform:none}}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 </style>
 </head>
@@ -353,6 +356,26 @@ box.addEventListener('click',e=>{if(e.target===box)box.close();});
   image.onload=()=>{try{start(image);}catch(err){}};
   image.src='hero-foliage.jpg';
 })();
+
+/* Fade page elements in gently as they scroll into view. Without JavaScript, or with reduced
+   motion on, everything is simply visible. Anything already on screen at load is left alone. */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const io=new IntersectionObserver(entries=>{
+    let n=0;
+    entries.forEach(({target:el,isIntersecting,boundingClientRect:box})=>{
+      if(!isIntersecting)return;
+      io.unobserve(el);
+      const delay=box.bottom>0?Math.min(n++,5)*90:0;
+      el.style.transitionDelay=delay+'ms';
+      el.classList.add('in');
+      setTimeout(()=>{el.classList.remove('fade','in');el.style.transitionDelay='';},delay+1000);
+    });
+  },{rootMargin:'100000px 0px -8% 0px'}); /* the tall top margin also reveals anything a fast scroll or menu jump skips */
+  document.querySelectorAll('section h2,#figs>div,#about p,#roles li,.shot,#history p,#history .btn,#aw li,#contact p,#enq>div').forEach(el=>{
+    if(el.getBoundingClientRect().top<innerHeight)return;
+    el.classList.add('fade');io.observe(el);
+  });
+}
 
 /* Contact form: sends through Web3Forms so Ceri's email address never appears on the site.
    Paste the access key from web3forms.com between the quotes below. */
